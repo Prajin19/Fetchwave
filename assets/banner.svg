@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" font-family="'Segoe UI', 'Plus Jakarta Sans', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c10"/>
+      <stop offset="1" stop-color="#1b1e2b"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e50914"/>
+      <stop offset=".5" stop-color="#ff6a3d"/>
+      <stop offset="1" stop-color="#e50914"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e50914" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e50914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1200" height="320" rx="24"/></clipPath>
+    <style>
+      .orb1 { animation: drift1 9s ease-in-out infinite alternate; }
+      .orb2 { animation: drift2 11s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform: translate(140px, 40px); } }
+      @keyframes drift2 { to { transform: translate(-160px, -30px); } }
+
+      .logo { animation: pulse 2.4s ease-in-out infinite; transform-origin: 190px 160px; }
+      @keyframes pulse { 50% { transform: scale(1.06); } }
+
+      .title { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+      .sub   { animation: rise .9s .25s cubic-bezier(.2,.8,.2,1) both; }
+      .pills { animation: rise .9s .5s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      .bar { transform-box: fill-box; transform-origin: bottom; animation: eq 1.1s ease-in-out infinite alternate; }
+      .b2 { animation-delay: -.2s; } .b3 { animation-delay: -.5s; } .b4 { animation-delay: -.8s; }
+      .b5 { animation-delay: -.35s; } .b6 { animation-delay: -.65s; } .b7 { animation-delay: -.15s; }
+      @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+      .progress { animation: load 3.2s ease-in-out infinite; }
+      @keyframes load { 0% { width: 0; } 70% { width: 360px; } 100% { width: 360px; } }
+
+      .shine { animation: shine 3.2s linear infinite; }
+      @keyframes shine { from { transform: translateX(-300px); } to { transform: translateX(1500px); } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <circle class="orb1" cx="180" cy="60" r="260" fill="url(#orb1)"/>
+    <circle class="orb2" cx="1050" cy="280" r="280" fill="url(#orb2)"/>
+    <rect class="shine" x="0" y="0" width="120" height="320" fill="#fff" opacity=".03" transform="skewX(-20)"/>
+
+    <!-- Logo -->
+    <g class="logo">
+      <rect x="120" y="90" width="140" height="140" rx="34" fill="url(#red)"/>
+      <path d="M172 128 L222 160 L172 192 Z" fill="#fff"/>
+    </g>
+
+    <!-- Title -->
+    <g class="title">
+      <text x="300" y="150" font-size="72" font-weight="800" fill="#f3f4f6" letter-spacing="-1">YouDube</text>
+      <rect x="610" y="104" width="74" height="32" rx="16" fill="none" stroke="#e50914" stroke-width="2"/>
+      <text x="647" y="126" font-size="16" font-weight="800" fill="#e50914" text-anchor="middle">PRO</text>
+    </g>
+    <text class="sub" x="302" y="192" font-size="24" fill="#9ca3af">High-fidelity video &amp; audio downloader for the web</text>
+
+    <!-- Feature pills -->
+    <g class="pills" font-size="15" font-weight="600" fill="#f3f4f6">
+      <rect x="300" y="218" width="96" height="34" rx="17" fill="#24283b"/><text x="348" y="240" text-anchor="middle">4K MP4</text>
+      <rect x="406" y="218" width="120" height="34" rx="17" fill="#24283b"/><text x="466" y="240" text-anchor="middle">320k MP3</text>
+      <rect x="536" y="218" width="112" height="34" rx="17" fill="#24283b"/><text x="592" y="240" text-anchor="middle">Lyrics + ID3</text>
+      <rect x="658" y="218" width="104" height="34" rx="17" fill="#24283b"/><text x="710" y="240" text-anchor="middle">Subtitles</text>
+    </g>
+
+    <!-- Progress bar -->
+    <rect x="300" y="272" width="360" height="6" rx="3" fill="#24283b"/>
+    <rect class="progress" x="300" y="272" width="0" height="6" rx="3" fill="url(#red)"/>
+
+    <!-- Equalizer -->
+    <g fill="url(#red)">
+      <rect class="bar b1" x="880" y="100" width="22" height="130" rx="6"/>
+      <rect class="bar b2" x="914" y="70"  width="22" height="160" rx="6"/>
+      <rect class="bar b3" x="948" y="120" width="22" height="110" rx="6"/>
+      <rect class="bar b4" x="982" y="60"  width="22" height="170" rx="6"/>
+      <rect class="bar b5" x="1016" y="110" width="22" height="120" rx="6"/>
+      <rect class="bar b6" x="1050" y="80" width="22" height="150" rx="6"/>
+      <rect class="bar b7" x="1084" y="130" width="22" height="100" rx="6"/>
+    </g>
+  </g>
+</svg>

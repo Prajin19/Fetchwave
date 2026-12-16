@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="*" 
+             Name="YouDube" 
+             Language="1033" 
+             Version="1.0.0.0" 
+             Manufacturer="YouDube Team"
+             UpgradeCode="12345678-1234-1234-1234-123456789012">
+        <Package InstallerVersion="200" 
+                 Compressed="yes" 
+                 InstallScope="perMachine" 
+                 Description="YouTube Downloader - MP3 &amp; MP4 Converter"/>
+
+        <Media Id="1" Cabinet="YouDube.cab" EmbedCab="yes"/>
+
+        <!-- Define installation directory -->
+        <Directory Id="ProgramFilesFolder">
+            <Directory Id="INSTALLFOLDER" Name="YouDube"/>
+        </Directory>
+
+        <!-- Program Files shortcut directory -->
+        <Directory Id="ProgramMenuFolder">
+            <Directory Id="ApplicationProgramsFolder" Name="YouDube"/>
+        </Directory>
+
+        <!-- Desktop shortcut directory -->
+        <Directory Id="DesktopFolder" Name="Desktop"/>
+
+        <!-- Features -->
+        <Feature Id="ProductFeature" Title="YouDube" Level="1">
+            <ComponentRef Id="MainExecutable"/>
+            <ComponentRef Id="DesktopShortcut"/>
+            <ComponentRef Id="StartMenuShortcut"/>
+        </Feature>
+
+        <!-- Main executable component -->
+        <DirectoryRef Id="INSTALLFOLDER">
+            <Component Id="MainExecutable" Guid="12345678-1234-1234-1234-123456789001">
+                <File Id="YouDubeExe" 
+                      Source="dist/YouDube.exe" 
+                      KeyPath="yes" 
+                      Checksum="yes"/>
+            </Component>
+        </DirectoryRef>
+
+        <!-- Desktop shortcut -->
+        <DirectoryRef Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="12345678-1234-1234-1234-123456789002">
+                <Shortcut Id="DesktopShortcutId"
+                          Name="YouDube"
+                          Description="YouTube Downloader"
+                          Target="[INSTALLFOLDER]YouDube.exe"
+                          WorkingDirectory="INSTALLFOLDER"/>
+                <RemoveFolder Id="RemoveDesktopFolder" On="uninstall"/>
+                <RegistryValue Root="HKCU" 
+                               Key="Software\YouDube" 
+                               Name="installed" 
+                               Type="integer" 
+                               Value="1" 
+                               KeyPath="yes"/>
+            </Component>
+        </DirectoryRef>
+
+        <!-- Start menu shortcut -->
+        <DirectoryRef Id="ApplicationProgramsFolder">
+            <Component Id="StartMenuShortcut" Guid="12345678-1234-1234-1234-123456789003">
+                <Shortcut Id="StartMenuShortcutId"
+                          Name="YouDube"
+                          Description="YouTube Downloader - MP3 &amp; MP4"
+                          Target="[INSTALLFOLDER]YouDube.exe"
+                          WorkingDirectory="INSTALLFOLDER"/>
+                <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall"/>
+                <RegistryValue Root="HKCU" 
+                               Key="Software\YouDube" 
+                               Name="startmenu" 
+                               Type="integer" 
+                               Value="1" 
+                               KeyPath="yes"/>
+            </Component>
+        </DirectoryRef>
+
+        <!-- UI -->
+        <UIRef Id="WixUI_InstallDir"/>
+        <WixVariable Id="WixUILicenseRtf" Value="LICENSE.rtf"/>
+
+        <!-- Icon for installer -->
+        <Icon Id="icon.ico" SourceFile="logo.png"/>
+        <Property Id="ARPPRODUCTICON" Value="icon.ico"/>
+    </Product>
+</Wix>

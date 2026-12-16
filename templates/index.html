@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouDube — High Speed YouTube Downloader</title>
+  <link rel="icon" type="image/png" href="/static/logo.png">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#e50914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Effects -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="app-container">
+
+    <!-- Header Navigation -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">YouDube <span class="badge-pro">PRO</span></div>
+          <div class="brand-tagline">High Quality Video & Audio Downloader</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        {% if ffmpeg_detected %}
+        <div class="status-pill status-ready" title="FFmpeg engine is installed and operational">
+          <span class="dot"></span> FFmpeg Ready
+        </div>
+        {% else %}
+        <div class="status-pill status-warn" title="FFmpeg not detected in PATH. Audio extraction and merging may be limited.">
+          <span class="dot"></span> FFmpeg Missing
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="main-card">
+
+      <!-- Alert / Notification Box -->
+      <div id="alert-banner" class="alert-banner hidden" role="alert">
+        <div class="alert-icon" id="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <h4 id="alert-title">Notice</h4>
+          <p id="alert-message">Something went wrong.</p>
+        </div>
+        <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <!-- URL Input Section -->
+      <section class="input-section">
+        <label for="video-url" class="section-label">PASTE YOUTUBE URL</label>
+        <div class="input-group">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <input
+            type="url"
+            id="video-url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <div class="input-actions">
+            <button id="paste-btn" class="btn-icon" title="Paste from clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <button id="clear-btn" class="btn-icon hidden" title="Clear input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-helper">
+          Supports YouTube Music, Videos, Shorts & Playlists
+        </div>
+      </section>
+
+      <!-- Loading Metadata Skeleton -->
+      <div id="meta-loader" class="meta-loader hidden">
+        <div class="spinner"></div>
+        <span>Fetching video metadata & available streams...</span>
+      </div>
+
+      <!-- Video Preview Card -->
+      <section id="preview-section" class="preview-card hidden">
+        <div class="preview-thumb-container">
+          <img id="preview-thumb" src="" alt="Video thumbnail" class="preview-thumb">
+          <span id="preview-duration" class="preview-duration">00:00</span>
+        </div>
+        <div class="preview-details">
+          <h3 id="preview-title" class="preview-title">Video Title</h3>
+          <div class="preview-meta">
+            <span id="preview-channel" class="channel-name">Channel Name</span>
+            <span class="meta-separator">•</span>
+            <span id="preview-views" class="meta-item">0 views</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Configuration -->
+      <section class="config-section">
+        <!-- Format Selector -->
+        <label class="section-label">CHOOSE FORMAT</label>
+        <div class="format-grid">
+          <button type="button" class="format-card active" data-format="mp4">
+            <div class="format-header">
+              <span class="format-icon">🎬</span>
+              <span class="format-tag">MP4 Video</span>
+            </div>
+            <div class="format-desc">Full video with high-definition audio</div>
+          </button>
+          <button type="button" class="format-card" data-format="mp3">
+            <div class="format-header">
+              <span class="format-icon">🎵</span>
+              <span class="format-tag">MP3 Audio</span>
+            </div>
+            <div class="format-desc">Crystal clear audio with embedded ID3 & album art</div>
+          </button>
+        </div>
+
+        <!-- Quality & Options Row -->
+        <div class="options-grid">
+          <div class="option-field">
+            <label for="quality-select" class="section-label">QUALITY PRESET</label>
+            <div class="select-wrapper">
+              <select id="quality-select" class="select-input">
+                <option value="1080p">1080p (Full HD)</option>
+                <option value="720p">720p (HD)</option>
+                <option value="480p">480p (SD)</option>
+                <option value="360p">360p</option>
+              </select>
+              <div class="select-arrow">▾</div>
+            </div>
+          </div>
+
+          <!-- MP4 Extras (Visible when MP4 is selected) -->
+          <div class="option-field" id="mp4-extras">
+            <label class="section-label">CAPTIONS & SUBTITLES</label>
+            <div class="extras-row">
+              <label class="checkbox-container">
+                <input type="checkbox" id="subtitles-check" checked>
+                <span class="checkbox-checkmark"></span>
+                <span class="checkbox-text">Include Subtitles</span>
+              </label>
+              <div class="select-wrapper sub-lang-wrapper" id="subtitles-lang-wrapper">
+                <select id="subtitles-lang" class="select-input select-sm" title="Choose subtitle language">
+                  <option value="en" selected>English (en)</option>
+                  <option value="es">Spanish (es)</option>
+                  <option value="fr">French (fr)</option>
+                  <option value="de">German (de)</option>
+                  <option value="ja">Japanese (ja)</option>
+                  <option value="ko">Korean (ko)</option>
+                  <option value="zh">Chinese (zh)</option>
+                  <option value="hi">Hindi (hi)</option>
+                  <option value="all">All Available</option>
+                </select>
+                <div class="select-arrow">▾</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MP3 Extras (Visible when MP3 is selected) -->
+          <div class="option-field hidden" id="mp3-extras">
+            <label class="section-label">LYRICS & METADATA</label>
+            <label class="checkbox-container">
+              <input type="checkbox" id="lyrics-check" checked>
+              <span class="checkbox-checkmark"></span>
+              <span class="checkbox-text">Fetch & Embed Lyrics into ID3</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real-Time Progress & Stage Tracking -->
+      <section id="progress-section" class="progress-section hidden">
+        <!-- Stages Indicator -->
+        <div class="stages-tracker">
+          <div class="stage-step" id="stage-init">
+            <span class="step-num">1</span>
+            <span class="step-label">Init</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="stage-step" id="stage-download">
+            <span class="step-num">2</span>
+            <span class="step-label">Download</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="stage-step" id="stage-convert">
+            <span class="step-num">3</span>
+            <span class="step-label">Process</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="stage-step" id="stage-ready">
+            <span class="step-num">4</span>
+            <span class="step-label">Ready</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar and Details -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="progress-meta-row">
+          <div class="stage-status" id="stage-status-text">Preparing task...</div>
+          <div class="stage-percent" id="stage-percent-text">0%</div>
+        </div>
+
+        <div class="progress-stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">SPEED</span>
+            <span class="stat-value" id="stat-speed">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ESTIMATED TIME</span>
+            <span class="stat-value" id="stat-eta">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">STATUS</span>
+            <span class="stat-value" id="stat-state">Processing</span>
+          </div>
+        </div>
+
+        <!-- Auxiliary Downloads and Non-blocking Notice -->
+        <div id="auxiliary-section" class="auxiliary-section hidden">
+          <div id="job-notice-banner" class="job-notice-banner hidden">
+            <span class="notice-icon">ℹ️</span>
+            <span id="job-notice-text">Downloaded successfully.</span>
+          </div>
+          <div class="aux-buttons-grid">
+            <a id="btn-subtitles-dl" class="btn-aux hidden" href="#" download>
+              <span class="aux-icon">📄</span>
+              <span class="aux-label">Download Subtitles (.srt)</span>
+            </a>
+            <a id="btn-lyrics-dl" class="btn-aux hidden" href="#" download>
+              <span class="aux-icon">🎵</span>
+              <span class="aux-label">Download Lyrics (.lrc)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Button -->
+      <section class="action-section">
+        <button id="download-btn" class="btn-primary">
+          <span class="btn-text">Start Download</span>
+          <span class="btn-icon-right">⬇</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Cleaned automatically every 30 minutes. Strict integrity validation enabled.</p>
+      <p class="copyright">For personal educational use only. Respect rights of content creators.</p>
+    </footer>
+
+  </div>
+
+  <!-- Server Offline Screen -->
+  <div id="server-offline-overlay" class="offline-overlay hidden">
+    <div class="offline-card">
+      <div class="offline-icon">✓</div>
+      <h2>Server Stopped</h2>
+      <p>The local Media Downloader server was cleanly shut down.</p>
+      <p class="offline-sub">You can safely close this browser tab now.</p>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

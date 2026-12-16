@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e50914"/><stop offset="1" stop-color="#ff6a3d"/>
+    </linearGradient>
+    <style>
+      .node { animation: glow 4s ease-in-out infinite; }
+      .n2 { animation-delay: 1s; } .n3 { animation-delay: 2s; } .n4 { animation-delay: 3s; }
+      @keyframes glow { 0%, 20% { stroke: #e50914; } 25%, 100% { stroke: #2b3044; } }
+      .flow { stroke-dasharray: 6 10; animation: dash 1s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -16; } }
+      .dot { animation: travel 4s linear infinite; }
+      @keyframes travel { from { transform: translateX(0); } to { transform: translateX(750px); } }
+      .label { fill: #f3f4f6; font-size: 17px; font-weight: 700; }
+      .hint  { fill: #9ca3af; font-size: 13px; }
+    </style>
+  </defs>
+  <rect width="1000" height="200" rx="18" fill="#0b0c10"/>
+
+  <g stroke="#e50914" stroke-width="3" fill="none" opacity=".7">
+    <line class="flow" x1="205" y1="90" x2="295" y2="90"/>
+    <line class="flow" x1="455" y1="90" x2="545" y2="90"/>
+    <line class="flow" x1="705" y1="90" x2="795" y2="90"/>
+  </g>
+  <circle class="dot" cx="125" cy="90" r="6" fill="url(#red)"/>
+
+  <g fill="#14161f" stroke-width="2">
+    <rect class="node n1" x="45"  y="45" width="160" height="90" rx="16"/>
+    <rect class="node n2" x="295" y="45" width="160" height="90" rx="16"/>
+    <rect class="node n3" x="545" y="45" width="160" height="90" rx="16"/>
+    <rect class="node n4" x="795" y="45" width="160" height="90" rx="16"/>
+  </g>
+
+  <text class="label" x="125" y="88"  text-anchor="middle">1 · Init</text>
+  <text class="hint"  x="125" y="112" text-anchor="middle">metadata &amp; streams</text>
+  <text class="label" x="375" y="88"  text-anchor="middle">2 · Download</text>
+  <text class="hint"  x="375" y="112" text-anchor="middle">yt-dlp, live speed/ETA</text>
+  <text class="label" x="625" y="88"  text-anchor="middle">3 · Process</text>
+  <text class="hint"  x="625" y="112" text-anchor="middle">FFmpeg merge / encode</text>
+  <text class="label" x="875" y="88"  text-anchor="middle">4 · Ready</text>
+  <text class="hint"  x="875" y="112" text-anchor="middle">size &amp; integrity check</text>
+
+  <text class="hint" x="500" y="175" text-anchor="middle">Background job · polled every 750 ms · .part files cleaned on failure</text>
+</svg>
