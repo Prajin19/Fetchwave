@@ -1,9 +1,9 @@
-# YouDube EXE Troubleshooting Guide
+# Fetchwave EXE Troubleshooting Guide
 
 ## ✅ If Download Works:
 - Great! The exe is working correctly
 - Files will be saved to `C:\Users\[YourUsername]\Downloads`
-- You can distribute `dist/YouDube.exe` to others
+- You can distribute `dist/Fetchwave.exe` to others
 
 ---
 
@@ -14,7 +14,7 @@
 1. Download FFmpeg: https://ffmpeg.org/download.html
 2. Install and add to PATH
 3. Verify: Open Command Prompt and type `ffmpeg -version`
-4. Restart YouDube.exe
+4. Restart Fetchwave.exe
 
 **Alternative - Easy Install (Windows):**
 ```bash
@@ -92,7 +92,7 @@ Then rebuild the exe:
 
 ### Run from Python (for debugging):
 ```bash
-python YouDube.py
+python Fetchwave.py
 ```
 
 This will show detailed error messages in the console.
@@ -146,7 +146,7 @@ If distributing to others, include this information:
 - FFmpeg installed (for MP3 conversion)
 
 **Quick Start for Users:**
-1. Download `YouDube.exe`
+1. Download `Fetchwave.exe`
 2. Double-click to run
 3. Paste YouTube URL
 4. Click Download
@@ -157,7 +157,7 @@ If distributing to others, include this information:
 ## 📞 Still Having Issues?
 
 1. **Check the README.md** - Full installation guide
-2. **Try running from Python** - `python YouDube.py` shows detailed errors
+2. **Try running from Python** - `python Fetchwave.py` shows detailed errors
 3. **Rebuild the exe** - Run `.\install.bat` again
 4. **Check FFmpeg** - Verify with `ffmpeg -version`
 5. **Update everything** - Run `pip install -r requirements.txt --upgrade`
@@ -167,7 +167,7 @@ If distributing to others, include this information:
 **Last Resort:**
 If the exe still doesn't work:
 1. Install Python 3.8+
-2. Run `python YouDube.py` directly
+2. Run `python Fetchwave.py` directly
 3. This bypasses the exe packaging
 
 The Python script version works more reliably for troubleshooting.

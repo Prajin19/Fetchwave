@@ -1,21 +1,21 @@
 @echo off
-REM QuickStart Installation Guide for YouDube
+REM QuickStart Installation Guide for Fetchwave
 REM This guide shows you how to install and create installers
 
 color 0A
-title YouDube - Installation Guide
+title Fetchwave - Installation Guide
 
 :menu
 cls
 echo.
 echo =====================================
-echo       YouDube - Installation Menu
+echo       Fetchwave - Installation Menu
 echo =====================================
 echo.
 echo 1. Install Dependencies ^& Build Executable
 echo 2. Create MSI Installer (WiX Toolset)
 echo 3. Create NSIS Installer (Alternative)
-echo 4. Launch YouDube
+echo 4. Launch Fetchwave
 echo 5. Open Project Folder
 echo 6. View Requirements
 echo 0. Exit
@@ -39,7 +39,7 @@ if "%choice%"=="1" (
     goto menu
 ) else if "%choice%"=="4" (
     echo.
-    echo Launching YouDube...
+    echo Launching Fetchwave...
     call run.bat
     goto menu
 ) else if "%choice%"=="5" (

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Setup script for YouDube application."""
+"""Setup script for Fetchwave application."""
 
 from setuptools import setup, find_packages
 
@@ -7,14 +7,14 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="YouDube",
+    name="Fetchwave",
     version="1.0.0",
     author="Your Name",
     description="A YouTube downloader with GUI support for MP3 and MP4",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/youdube",
-    py_modules=["YouDube", "mp3", "mp4", "mp4cc"],
+    url="https://github.com/Prajin19/Fetchwave",
+    py_modules=["Fetchwave", "mp3", "mp4", "mp4cc"],
     python_requires=">=3.8",
     install_requires=[
         "customtkinter>=5.2.0",
@@ -25,7 +25,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "youdube=YouDube:main",
+            "fetchwave=Fetchwave:main",
         ],
     },
     classifiers=[

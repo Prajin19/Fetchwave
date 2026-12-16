@@ -1,5 +1,5 @@
 /**
- * YouDube — Demo Mode mock backend.
+ * Fetchwave — Demo Mode mock backend.
  *
  * Loaded before static/js/app.js on the GitHub Pages demo. It intercepts the
  * app's calls to the Flask API and answers them with simulated data, so the
@@ -170,7 +170,7 @@
     const size = job.format === "mp3" ? (m.duration * (Number(job.quality) || 320) / 8 / 1024).toFixed(1) : m._sizeMb.toFixed(1);
 
     const receipt = [
-      "YouDube — Demo Mode receipt",
+      "Fetchwave — Demo Mode receipt",
       "==========================",
       "",
       "This is a simulated download from the GitHub Pages demo.",
@@ -181,7 +181,7 @@
       `Quality       : ${job.quality}${ext === "mp3" ? " kbps" : ""}`,
       `Would save as : ${filename} (~${size} MB)`,
       "",
-      "Run YouDube locally (python app.py) to use the real downloader.",
+      "Run Fetchwave locally (python app.py) to use the real downloader.",
       "Only download content you own or have permission to download.",
       "",
     ].join("\n");
@@ -203,7 +203,7 @@
       final.has_subtitles = true;
       final.subtitle_filename = `${safeName(m.title)}.${job.lang}.srt`;
       final.subtitle_url = blobUrl(
-        "1\n00:00:00,000 --> 00:00:03,000\n[Demo subtitle] Welcome to the YouDube demo.\n\n" +
+        "1\n00:00:00,000 --> 00:00:03,000\n[Demo subtitle] Welcome to the Fetchwave demo.\n\n" +
           "2\n00:00:03,000 --> 00:00:06,500\n[Demo subtitle] Real subtitles are embedded as mov_text.\n"
       );
     }

@@ -1,8 +1,8 @@
 @echo off
-REM YouDube Installation Script for Windows
+REM Fetchwave Installation Script for Windows
 
 echo ================================
-echo    YouDube - Setup & Install
+echo    Fetchwave - Setup & Install
 echo ================================
 echo.
 
@@ -47,7 +47,7 @@ echo.
 
 echo [4/5] Building executable with PyInstaller...
 pip install pyinstaller
-pyinstaller YouDube.spec
+pyinstaller Fetchwave.spec
 if errorlevel 1 (
     echo ERROR: Failed to build executable
     pause
@@ -58,11 +58,11 @@ echo.
 echo [5/5] Installation complete!
 echo.
 echo ================================
-echo Executable location: dist\YouDube.exe
+echo Executable location: dist\Fetchwave.exe
 echo.
 echo To run the app:
-echo   Option 1: Double-click dist\YouDube.exe
-echo   Option 2: python YouDube.py
+echo   Option 1: Double-click dist\Fetchwave.exe
+echo   Option 2: python Fetchwave.py
 echo ================================
 echo.
 pause

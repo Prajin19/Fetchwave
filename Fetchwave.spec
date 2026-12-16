@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-PyInstaller spec file for YouDube application.
-Run: pyinstaller YouDube.spec
+PyInstaller spec file for Fetchwave application.
+Run: pyinstaller Fetchwave.spec
 """
 
 import sys
@@ -10,7 +10,7 @@ import os
 block_cipher = None
 
 a = Analysis(
-    ['YouDube.py'],
+    ['Fetchwave.py'],
     pathex=[],
     binaries=[('ffmpeg.exe', '.'), ('ffprobe.exe', '.')],
     datas=[('logo.png', '.')],  # Include logo image
@@ -85,7 +85,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='YouDube',
+    name='Fetchwave',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

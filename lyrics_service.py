@@ -79,7 +79,7 @@ def fetch_track_lyrics(video_id: str, title: str, artist: str = "") -> Optional[
                 artist_name = parts[0].strip()
             track_name = parts[1].strip()
 
-        headers = {"User-Agent": "YouDubeDownloader/2.0"}
+        headers = {"User-Agent": "FetchwaveDownloader/2.0"}
 
         # Try exact lookup first
         params = {"track_name": track_name}

@@ -159,11 +159,11 @@ def is_valid_youtube_url(url: str) -> bool:
 # APP
 # ─────────────────────────────────────────────────────────────────────────────
 
-class YouDubeApp(ctk.CTk):
+class FetchwaveApp(ctk.CTk):
 
     def __init__(self):
         super().__init__()
-        self.title("YouDube")
+        self.title("Fetchwave")
         self.geometry("480x560")
         self.resizable(False, False)
         self.configure(fg_color=C["bg"])
@@ -191,7 +191,7 @@ class YouDubeApp(ctk.CTk):
 
         title_block = ctk.CTkFrame(header, fg_color="transparent")
         title_block.pack(side="left", padx=(12, 0))
-        ctk.CTkLabel(title_block, text="YouDube", font=ctk.CTkFont("Segoe UI", 22, "bold"), text_color=C["text"], anchor="w").pack(anchor="w")
+        ctk.CTkLabel(title_block, text="Fetchwave", font=ctk.CTkFont("Segoe UI", 22, "bold"), text_color=C["text"], anchor="w").pack(anchor="w")
         ctk.CTkLabel(title_block, text="YouTube Downloader", font=ctk.CTkFont("Segoe UI", 11), text_color=C["muted"], anchor="w").pack(anchor="w")
 
         # ── Divider ───────────────────────────────────────────────────────────
@@ -457,5 +457,5 @@ class YouDubeApp(ctk.CTk):
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    app = YouDubeApp()
+    app = FetchwaveApp()
     app.mainloop()

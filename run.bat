@@ -1,9 +1,9 @@
 @echo off
-REM Quick launcher for YouDube
+REM Quick launcher for Fetchwave
 
-if exist "dist\YouDube.exe" (
-    start "" "dist\YouDube.exe"
+if exist "dist\Fetchwave.exe" (
+    start "" "dist\Fetchwave.exe"
 ) else (
     echo Executable not found. Running from Python source...
-    python YouDube.py
+    python Fetchwave.py
 )

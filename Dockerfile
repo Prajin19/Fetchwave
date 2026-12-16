@@ -1,4 +1,4 @@
-# ── Production Dockerfile for YouDube ──
+# ── Production Dockerfile for Fetchwave ──
 FROM python:3.11-slim
 
 # Prevent Python from writing .pyc and buffer stdout/stderr

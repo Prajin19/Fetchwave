@@ -1,14 +1,14 @@
-# YouDube Distribution Guide
+# Fetchwave Distribution Guide
 
-This guide explains how to build and distribute YouDube to other users.
+This guide explains how to build and distribute Fetchwave to other users.
 
 ## Quick Summary
 
 | Method | File | Users Need | Setup Complexity | Best For |
 |--------|------|-----------|------------------|----------|
-| **Portable EXE** | `YouDube.exe` | Nothing | None | Quick sharing, USB drives |
-| **MSI Installer** | `YouDube.msi` | Windows | Low | Corporate/enterprise |
-| **NSIS Installer** | `YouDubeSetup.exe` | Windows | Low | Home users |
+| **Portable EXE** | `Fetchwave.exe` | Nothing | None | Quick sharing, USB drives |
+| **MSI Installer** | `Fetchwave.msi` | Windows | Low | Corporate/enterprise |
+| **NSIS Installer** | `FetchwaveSetup.exe` | Windows | Low | Home users |
 | **Python Source** | All `.py` files | Python 3.8+ | High | Developers |
 
 ---
@@ -21,7 +21,7 @@ Always do this first:
 install.bat
 ```
 
-This creates `dist/YouDube.exe` with all dependencies bundled.
+This creates `dist/Fetchwave.exe` with all dependencies bundled.
 
 ---
 
@@ -45,11 +45,11 @@ This creates `dist/YouDube.exe` with all dependencies bundled.
 **Distribution:**
 ```bash
 # After running install.bat
-dist/YouDube.exe  → Share this file directly
+dist/Fetchwave.exe  → Share this file directly
 ```
 
 **User Instructions:**
-1. Download `YouDube.exe`
+1. Download `Fetchwave.exe`
 2. Double-click to run
 3. Done!
 
@@ -68,7 +68,7 @@ install.bat        # Step 1: Build executable
 build_msi.bat      # Step 2: Create MSI
 ```
 
-**Output:** `dist/YouDube.msi` (~50-100 MB)
+**Output:** `dist/Fetchwave.msi` (~50-100 MB)
 
 **Pros:**
 - ✅ Professional installer with wizard
@@ -87,14 +87,14 @@ build_msi.bat      # Step 2: Create MSI
 **Distribution:**
 ```bash
 # After building MSI
-dist/YouDube.msi   → Share this file
+dist/Fetchwave.msi   → Share this file
 ```
 
 **User Instructions:**
-1. Download and run `YouDube.msi`
+1. Download and run `Fetchwave.msi`
 2. Follow the installer wizard
 3. App appears in Start Menu
-4. To uninstall: Settings → Apps & Features → YouDube
+4. To uninstall: Settings → Apps & Features → Fetchwave
 
 ---
 
@@ -111,7 +111,7 @@ install.bat          # Step 1: Build executable
 build_msi_nsis.bat   # Step 2: Create NSIS installer
 ```
 
-**Output:** `dist/YouDubeSetup.exe` (~50-100 MB)
+**Output:** `dist/FetchwaveSetup.exe` (~50-100 MB)
 
 **Pros:**
 - ✅ Simple lightweight installer
@@ -129,14 +129,14 @@ build_msi_nsis.bat   # Step 2: Create NSIS installer
 **Distribution:**
 ```bash
 # After building NSIS
-dist/YouDubeSetup.exe   → Share this file
+dist/FetchwaveSetup.exe   → Share this file
 ```
 
 **User Instructions:**
-1. Download and run `YouDubeSetup.exe`
+1. Download and run `FetchwaveSetup.exe`
 2. Click "Next" through wizard
 3. App appears in Start Menu
-4. To uninstall: Control Panel → Programs → YouDube
+4. To uninstall: Control Panel → Programs → Fetchwave
 
 ---
 
@@ -160,8 +160,8 @@ None needed - just share the folder
 
 **Distribution:**
 ```
-YouDube/
-├── YouDube.py
+Fetchwave/
+├── Fetchwave.py
 ├── mp3.py
 ├── mp4.py
 ├── mp4cc.py
@@ -182,7 +182,7 @@ YouDube/
 ## Choosing the Right Option
 
 ### For Family/Friends:
-→ **Use Portable EXE** (`YouDube.exe`)
+→ **Use Portable EXE** (`Fetchwave.exe`)
 - Simplest, just send the file
 - No setup needed
 
@@ -202,9 +202,9 @@ YouDube/
 → **Offer All Options:**
 ```
 Downloads:
-- YouDube.exe (Portable - easiest)
-- YouDube.msi (Installer - professional)
-- YouDubeSetup.exe (Alternative installer)
+- Fetchwave.exe (Portable - easiest)
+- Fetchwave.msi (Installer - professional)
+- FetchwaveSetup.exe (Alternative installer)
 - Source Code (GitHub)
 ```
 
@@ -214,25 +214,25 @@ Downloads:
 
 ### USB Drive Distribution:
 ```
-YouDube-USB/
-├── YouDube.exe              # Easy portable version
-├── YouDubeSetup.exe         # Alternative installer
+Fetchwave-USB/
+├── Fetchwave.exe              # Easy portable version
+├── FetchwaveSetup.exe         # Alternative installer
 ├── README.txt               # Quick start guide
 └── ffmpeg-setup-guide.txt   # FFmpeg instructions
 ```
 
 ### GitHub Release:
 Create a release with all three:
-1. `YouDube.exe` (portable)
-2. `YouDube.msi` (professional installer)
-3. `YouDubeSetup.exe` (alternative)
+1. `Fetchwave.exe` (portable)
+2. `Fetchwave.msi` (professional installer)
+3. `FetchwaveSetup.exe` (alternative)
 4. Source code (zip/tar)
 
 ### Website Download:
 ```html
-<a href="YouDube.exe">Download Portable (Recommended)</a>
-<a href="YouDube.msi">Download Installer (Professional)</a>
-<a href="YouDubeSetup.exe">Download Setup (Alternative)</a>
+<a href="Fetchwave.exe">Download Portable (Recommended)</a>
+<a href="Fetchwave.msi">Download Installer (Professional)</a>
+<a href="FetchwaveSetup.exe">Download Setup (Alternative)</a>
 ```
 
 ---
@@ -273,7 +273,7 @@ You may want to include FFmpeg installation instructions with your distribution.
 ### MSI Installation Fails
 - Ensure user has administrator privileges
 - Try NSIS alternative instead
-- Check that `dist/YouDube.exe` exists before building MSI
+- Check that `dist/Fetchwave.exe` exists before building MSI
 
 ### NSIS Installation Fails
 - Ensure NSIS is properly installed
@@ -288,9 +288,9 @@ You may want to include FFmpeg installation instructions with your distribution.
 
 - [ ] Run `install.bat` to create executable
 - [ ] Choose distribution method:
-  - [ ] Portable EXE: Just share `dist/YouDube.exe`
-  - [ ] MSI: Run `build_msi.bat`, share `dist/YouDube.msi`
-  - [ ] NSIS: Run `build_msi_nsis.bat`, share `dist/YouDubeSetup.exe`
+  - [ ] Portable EXE: Just share `dist/Fetchwave.exe`
+  - [ ] MSI: Run `build_msi.bat`, share `dist/Fetchwave.msi`
+  - [ ] NSIS: Run `build_msi_nsis.bat`, share `dist/FetchwaveSetup.exe`
 - [ ] Include FFmpeg setup instructions
 - [ ] Test on a clean Windows installation if possible
 - [ ] Include README with installation steps

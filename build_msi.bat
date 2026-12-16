@@ -1,8 +1,8 @@
 @echo off
-REM YouDube MSI Installer Builder
+REM Fetchwave MSI Installer Builder
 
 echo ================================
-echo   YouDube - MSI Builder
+echo   Fetchwave - MSI Builder
 echo ================================
 echo.
 
@@ -24,9 +24,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Check if dist/YouDube.exe exists
-if not exist "dist\YouDube.exe" (
-    echo ERROR: dist\YouDube.exe not found!
+REM Check if dist/Fetchwave.exe exists
+if not exist "dist\Fetchwave.exe" (
+    echo ERROR: dist\Fetchwave.exe not found!
     echo.
     echo Please run install.bat first to build the executable:
     echo   install.bat
@@ -36,7 +36,7 @@ if not exist "dist\YouDube.exe" (
 )
 
 echo [1/3] Compiling WiX source file...
-candle.exe -out obj\ YouDube.wxs
+candle.exe -out obj\ Fetchwave.wxs
 if errorlevel 1 (
     echo ERROR: WiX compilation failed
     pause
@@ -45,7 +45,7 @@ if errorlevel 1 (
 echo.
 
 echo [2/3] Linking MSI package...
-light.exe -out dist\YouDube.msi obj\YouDube.wixobj -ext WixUIExtension
+light.exe -out dist\Fetchwave.msi obj\Fetchwave.wixobj -ext WixUIExtension
 if errorlevel 1 (
     echo ERROR: WiX linking failed
     pause
@@ -59,18 +59,18 @@ if exist obj (
 )
 echo.
 
-if exist "dist\YouDube.msi" (
+if exist "dist\Fetchwave.msi" (
     echo ================================
     echo SUCCESS! MSI Created:
     echo.
-    echo Location: dist\YouDube.msi
+    echo Location: dist\Fetchwave.msi
     echo.
     echo To install on your machine:
-    echo   1. Double-click dist\YouDube.msi
+    echo   1. Double-click dist\Fetchwave.msi
     echo   2. Follow the installer wizard
     echo.
     echo To distribute:
-    echo   - Share dist\YouDube.msi with others
+    echo   - Share dist\Fetchwave.msi with others
     echo   - Users can install by double-clicking
     echo ================================
 ) else (

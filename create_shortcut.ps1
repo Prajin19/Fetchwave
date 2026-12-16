@@ -27,7 +27,7 @@ foreach ($dest in $destinations) {
         $shortcut.TargetPath = $wscriptPath
         $shortcut.Arguments = "`"$vbsPath`""
         $shortcut.WorkingDirectory = $scriptDir
-        $shortcut.Description = "YouDube Media Downloader - High Speed YouTube and Audio Downloader"
+        $shortcut.Description = "Fetchwave Media Downloader - High Speed YouTube and Audio Downloader"
         if (Test-Path $icoPath) {
             $shortcut.IconLocation = "$icoPath,0"
         }

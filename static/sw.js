@@ -1,5 +1,5 @@
 // Lightweight Service Worker for PWA installability
-const CACHE_NAME = "youdube-cache-v1";
+const CACHE_NAME = "fetchwave-cache-v1";
 const STATIC_ASSETS = [
   "/",
   "/static/css/style.css",

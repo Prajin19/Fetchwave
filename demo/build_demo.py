@@ -1,5 +1,5 @@
 """
-Build the static GitHub Pages demo of YouDube.
+Build the static GitHub Pages demo of Fetchwave.
 
 It takes the real interface (templates/index.html + static/) and swaps the
 Flask backend for demo/mock-api.js, which simulates the API in the browser.
@@ -35,7 +35,7 @@ BANNER = """
   </style>
   <div class="demo-ribbon">
     <span>🎭 DEMO MODE: the backend is simulated in your browser. Nothing is downloaded from YouTube.</span>
-    <a href="https://github.com/Prajin19/YouDube#-quick-start" target="_blank" rel="noopener">Run it locally →</a>
+    <a href="https://github.com/Prajin19/Fetchwave#-quick-start" target="_blank" rel="noopener">Run it locally →</a>
   </div>
 """
 

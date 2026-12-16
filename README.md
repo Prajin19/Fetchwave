@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="YouDube — high-fidelity video & audio downloader" width="100%"/>
+<img src="assets/banner.svg" alt="Fetchwave — high-fidelity video & audio downloader" width="100%"/>
 
-<a href="https://prajin19.github.io/YouDube/">
+<a href="https://prajin19.github.io/Fetchwave/">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=E50914&center=true&vCenter=true&width=640&lines=Paste+a+link.+Pick+a+format.+Done.;4K+MP4+with+embedded+subtitles;320+kbps+MP3+with+lyrics+%2B+album+art;Live+progress%2C+speed+and+ETA;Zero+false+%22Download+finished%22+banners" alt="Typing animation"/>
 </a>
 
 <br/>
 
-<a href="https://prajin19.github.io/YouDube/"><img src="https://img.shields.io/badge/▶_Try_the_live_demo-e50914?style=for-the-badge&logoColor=white" alt="Try the live demo"/></a>
+<a href="https://prajin19.github.io/Fetchwave/"><img src="https://img.shields.io/badge/▶_Try_the_live_demo-e50914?style=for-the-badge&logoColor=white" alt="Try the live demo"/></a>
 
 <br/><br/>
 
@@ -24,18 +24,18 @@
 
 ---
 
-## ✨ What is YouDube?
+## ✨ What is Fetchwave?
 
-**YouDube** is a self-hosted web app that turns a YouTube link into a clean, verified media file: a high-resolution **MP4** with embedded subtitles, or a high-bitrate **MP3** with lyrics, ID3 tags and square album art. It wraps `yt-dlp` and `FFmpeg` in a glassmorphic dark interface with real-time progress, and refuses to say "done" until the file is really on disk.
+**Fetchwave** is a self-hosted web app that turns a YouTube link into a clean, verified media file: a high-resolution **MP4** with embedded subtitles, or a high-bitrate **MP3** with lyrics, ID3 tags and square album art. It wraps `yt-dlp` and `FFmpeg` in a glassmorphic dark interface with real-time progress, and refuses to say "done" until the file is really on disk.
 
 <div align="center">
-  <a href="https://prajin19.github.io/YouDube/"><img src="assets/demo-screenshot.jpg" alt="YouDube interface downloading an MP3" width="720"/></a>
+  <a href="https://prajin19.github.io/Fetchwave/"><img src="assets/demo-screenshot.jpg" alt="Fetchwave interface downloading an MP3" width="720"/></a>
   <br/><sub><i>The real interface, running in the browser demo</i></sub>
 </div>
 
 ## 🎭 Live demo
 
-> **[prajin19.github.io/YouDube](https://prajin19.github.io/YouDube/)**
+> **[prajin19.github.io/Fetchwave](https://prajin19.github.io/Fetchwave/)**
 
 The demo is the **actual front end** of this repo, built from `templates/` and `static/` on every push. Its Flask backend is replaced by [`demo/mock-api.js`](demo/mock-api.js), a small in-browser simulation, so you can click through the whole flow: paste a link (or press one of the sample chips), watch the metadata preview, switch formats and qualities, and follow the four-stage progress tracker.
 
@@ -126,8 +126,8 @@ sequenceDiagram
 **Requirements:** Python 3.10+ and FFmpeg (on your `PATH`, or `ffmpeg.exe` + `ffprobe.exe` placed in the project root; they are not committed because of their size).
 
 ```bash
-git clone https://github.com/Prajin19/YouDube.git
-cd YouDube
+git clone https://github.com/Prajin19/Fetchwave.git
+cd Fetchwave
 pip install -r requirements.txt
 python app.py
 ```
@@ -160,8 +160,8 @@ In Chrome or Edge, use **Install app** in the address bar to run it in its own w
 <br/>
 
 ```bash
-docker build -t youdube:latest .
-docker run -d -p 5000:5000 --name youdube youdube:latest
+docker build -t fetchwave:latest .
+docker run -d -p 5000:5000 --name fetchwave fetchwave:latest
 ```
 
 The image ships FFmpeg, a health check on `/api/health`, and automatic file cleanup.
@@ -223,7 +223,7 @@ GitHub Actions runs the same script and publishes `_site` to Pages ([workflow](.
 ## 📁 Project structure
 
 ```
-YouDube/
+Fetchwave/
 ├── app.py              # Flask app, routes, job lifecycle, auto-shutdown
 ├── downloader.py       # yt-dlp + FFmpeg pipeline, verification, error mapping
 ├── lyrics_service.py   # YouTube Music / LrcLib / caption lyrics
@@ -239,11 +239,11 @@ More help: [TROUBLESHOOTING.md](TROUBLESHOOTING.md) · [DISTRIBUTION.md](DISTRIB
 
 ## ⚖️ Responsible use
 
-YouDube is a personal and educational project. Only download content you own, content that is in the public domain or under a licence that allows it, or content you have permission to save. Downloading may breach YouTube's Terms of Service, so respect creators and the law where you live. This is also why the app is meant to run **on your own machine** and why the public demo is a simulation.
+Fetchwave is a personal and educational project. Only download content you own, content that is in the public domain or under a licence that allows it, or content you have permission to save. Downloading may breach YouTube's Terms of Service, so respect creators and the law where you live. This is also why the app is meant to run **on your own machine** and why the public demo is a simulation.
 
 ## 📜 License
 
-[MIT](LICENSE) © 2026 YouDube Team
+[MIT](LICENSE) © 2026 Fetchwave Team
 
 <div align="center">
 <br/>

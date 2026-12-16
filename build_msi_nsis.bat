@@ -1,9 +1,9 @@
 @echo off
-REM Alternative: YouDube NSIS Installer Builder
+REM Alternative: Fetchwave NSIS Installer Builder
 REM Use this if you prefer NSIS over WiX
 
 echo ================================
-echo   YouDube - NSIS Builder
+echo   Fetchwave - NSIS Builder
 echo ================================
 echo.
 
@@ -25,9 +25,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Check if dist/YouDube.exe exists
-if not exist "dist\YouDube.exe" (
-    echo ERROR: dist\YouDube.exe not found!
+REM Check if dist/Fetchwave.exe exists
+if not exist "dist\Fetchwave.exe" (
+    echo ERROR: dist\Fetchwave.exe not found!
     echo.
     echo Please run install.bat first to build the executable:
     echo   install.bat
@@ -37,19 +37,19 @@ if not exist "dist\YouDube.exe" (
 )
 
 echo Building NSIS installer...
-makensis.exe /V4 YouDube.nsi
+makensis.exe /V4 Fetchwave.nsi
 if errorlevel 1 (
     echo ERROR: NSIS build failed
     pause
     exit /b 1
 )
 
-if exist "dist\YouDubeSetup.exe" (
+if exist "dist\FetchwaveSetup.exe" (
     echo.
     echo ================================
     echo SUCCESS! Installer Created:
     echo.
-    echo Location: dist\YouDubeSetup.exe
+    echo Location: dist\FetchwaveSetup.exe
     echo ================================
 ) else (
     echo ERROR: Installer creation failed

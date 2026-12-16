@@ -642,5 +642,5 @@ if __name__ == "__main__":
         logger.info(f"Server is already active on {HOST}:{PORT}. Exiting duplicate instance gracefully.")
         sys.exit(0)
 
-    logger.info(f"Starting YouDube Web Server on {HOST}:{PORT}")
+    logger.info(f"Starting Fetchwave Web Server on {HOST}:{PORT}")
     app.run(host=HOST, port=PORT, debug=False)

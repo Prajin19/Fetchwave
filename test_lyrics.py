@@ -6,7 +6,7 @@ def get_lyrics(track_name, artist_name):
     query = f"track_name={urllib.parse.quote(track_name)}&artist_name={urllib.parse.quote(artist_name)}"
     url = f"https://lrclib.net/api/get?{query}"
     
-    req = urllib.request.Request(url, headers={'User-Agent': 'YouDubeDownloader/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'FetchwaveDownloader/1.0'})
     try:
         with urllib.request.urlopen(req) as response:
             data = json.loads(response.read().decode())

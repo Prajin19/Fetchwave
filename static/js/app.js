@@ -1,5 +1,5 @@
 /**
- * YouDube Production Web App Client
+ * Fetchwave Production Web App Client
  * Handles real-time metadata preview, dynamic stream quality selection,
  * background job polling, and strict download integrity verification.
  */

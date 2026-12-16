@@ -59,9 +59,9 @@
 
     <!-- Title -->
     <g class="title">
-      <text x="300" y="150" font-size="72" font-weight="800" fill="#f3f4f6" letter-spacing="-1">YouDube</text>
-      <rect x="610" y="104" width="74" height="32" rx="16" fill="none" stroke="#e50914" stroke-width="2"/>
-      <text x="647" y="126" font-size="16" font-weight="800" fill="#e50914" text-anchor="middle">PRO</text>
+      <text x="300" y="150" font-size="72" font-weight="800" fill="#f3f4f6" letter-spacing="-1">Fetchwave</text>
+      <rect x="692" y="104" width="74" height="32" rx="16" fill="none" stroke="#e50914" stroke-width="2"/>
+      <text x="729" y="126" font-size="16" font-weight="800" fill="#e50914" text-anchor="middle">PRO</text>
     </g>
     <text class="sub" x="302" y="192" font-size="24" fill="#9ca3af">High-fidelity video &amp; audio downloader for the web</text>
 
