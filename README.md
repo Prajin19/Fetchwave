@@ -70,7 +70,7 @@ The demo is the **actual front end** of this repo, built from `templates/` and `
 ### 🛡️ Strict integrity
 - Checks exit codes, file presence and size (> 1 KB)
 - Cleans `.part` / unmerged temp files on failure
-- Clear errors: private, age-restricted, geo-blocked, network, FFmpeg
+- Clear errors: private, age-restricted, unavailable, network, FFmpeg, disk full
 
 </td>
 <td valign="top">
